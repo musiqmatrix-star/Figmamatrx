@@ -14,9 +14,19 @@ export default defineConfig({
     alias: {
       // Alias @ to the src directory
       '@': path.resolve(__dirname, './src'),
+      // Polyfills for Node.js modules (needed for Solana wallet adapters)
+      crypto: 'crypto-browserify',
+      stream: 'stream-browserify',
+      buffer: 'buffer',
     },
   },
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+  
+  // Define global variables for polyfills
+  define: {
+    'process.env': {},
+    global: 'globalThis',
+  },
 })
